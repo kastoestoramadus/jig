@@ -120,6 +120,20 @@ class PackageTest extends munit.FunSuite:
     assertEquals(write(config, renderOptions = JigRenderOptions.setFormatted(false)), "age=30,name=Eve")
   }
 
+  test("write puts every line of a multi-line comment behind a #") {
+    case class Limits(@comment("Upper bound\nper client") max: Int) derives ConfigCodec
+
+    assertEquals(write(Limits(5)), "# Upper bound\n# per client\nmax = 5\n")
+  }
+
+  test("write takes format options") {
+    case class Pool(size: Int) derives ConfigCodec
+    case class Server(pool: Pool) derives ConfigCodec
+
+    val options = JigFormatOptions.setColonAssign(true).setSimplifyNestedObjects(false)
+    assertEquals(write(Server(Pool(10)), formatOptions = options), "pool {\n  size: 10\n}\n")
+  }
+
   test("write renders a value that is not an object") {
     assertEquals(write(5), "5")
     assertEquals(write("a b"), "\"a b\"")
