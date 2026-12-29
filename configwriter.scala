@@ -60,7 +60,7 @@ object ConfigWriter:
             val fieldCfg = w.asInstanceOf[ConfigWriter[Any]].write(fieldValue, includeComments)
             val withComment =
               if includeComments && commentAnnotationsByField.contains(label) then
-                val comments = commentAnnotationsByField(label).map(_.text)
+                val comments = commentAnnotationsByField(label).flatMap(_.text.split("\r?\n", -1))
                 fieldCfg.withOrigin(Origin.withComments(comments))
               else fieldCfg
             label -> withComment
