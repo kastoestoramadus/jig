@@ -120,6 +120,12 @@ class PackageTest extends munit.FunSuite:
     assertEquals(write(config, renderOptions = JigRenderOptions.setFormatted(false)), "age=30,name=Eve")
   }
 
+  test("write renders a value that is not an object") {
+    assertEquals(write(5), "5")
+    assertEquals(write("a b"), "\"a b\"")
+    assertEquals(write(List(1, 2)), "[\n  1\n  2\n]\n")
+  }
+
   test("write handles complex objects") {
     case class ComplexConfig(nested: TestConfig, enabled: Boolean) derives ConfigCodec
 
