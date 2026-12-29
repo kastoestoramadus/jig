@@ -85,7 +85,10 @@ object write:
   )(using
       writer: ConfigWriter[A]
   ): String =
-    val rendered = writer.write(a, includeComments).render(renderOptions)
-    if renderOptions.getFormatted && !renderOptions.getJson then
+    val value = writer.write(a, includeComments)
+    val rendered = value.render(renderOptions)
+    // a lone scalar is not a HOCON document, so there is nothing to parse and format
+    val isDocument = value.valueType == ConfigValueType.OBJECT || value.valueType == ConfigValueType.LIST
+    if isDocument && renderOptions.getFormatted && !renderOptions.getJson then
       ConfigDocumentFactory.parseString(rendered).format(formatOptions).render
     else rendered
