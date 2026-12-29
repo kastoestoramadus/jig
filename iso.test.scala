@@ -138,10 +138,10 @@ class IsoTests extends FunSuite:
     val configWithComments =
       """# The person's age in months
         |# Must be non-negative
-        |age=30
+        |age = 30
         |# The person's full name
         |# Used for display purposes
-        |name=Alice
+        |name = Alice
         |""".stripMargin
 
     // First read from config with comments

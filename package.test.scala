@@ -87,6 +87,39 @@ class PackageTest extends munit.FunSuite:
     assertEquals(readBack, Right(config))
   }
 
+  test("write formats the output and keeps comments") {
+    case class Tls(@comment("PEM file") cert: String) derives ConfigCodec
+    case class Pool(size: Int) derives ConfigCodec
+    case class Server(@comment("Bind address") host: String, pool: Pool, ports: List[Int], tls: Tls) derives ConfigCodec
+
+    val config = Server("0.0.0.0", Pool(10), List(80, 443), Tls("/etc/cert.pem"))
+    val result = write(config)
+
+    assertEquals(
+      result,
+      """# Bind address
+        |host = "0.0.0.0"
+        |pool.size = 10
+        |ports = [
+        |  80
+        |  443
+        |]
+        |tls {
+        |  # PEM file
+        |  cert = "/etc/cert.pem"
+        |}
+        |""".stripMargin
+    )
+    assertEquals(read.config[Server](ConfigFactory.parseString(result)), Right(config))
+  }
+
+  test("write leaves JSON and compact output as the render options ask") {
+    val config = TestConfig("Eve", 30)
+
+    assertEquals(write(config, renderOptions = ConfigRenderOptions.concise), """{"age":30,"name":"Eve"}""")
+    assertEquals(write(config, renderOptions = JigRenderOptions.setFormatted(false)), "age=30,name=Eve")
+  }
+
   test("write handles complex objects") {
     case class ComplexConfig(nested: TestConfig, enabled: Boolean) derives ConfigCodec
 

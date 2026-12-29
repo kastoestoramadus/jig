@@ -590,163 +590,163 @@ class UsabilityTests extends munit.FunSuite:
                         |    # Backup format settings
                         |    format {
                         |        # Compression algorithm
-                        |        compression=gzip
+                        |        compression = gzip
                         |        # Compression level
-                        |        compressionLevel=9
+                        |        compressionLevel = 9
                         |        # Backup file format
-                        |        fileFormat=tar
+                        |        fileFormat = tar
                         |        # Locale for backup metadata
-                        |        locale="en-US"
+                        |        locale = en-US
                         |    }
                         |    # Backup location
-                        |    location="gs://backups"
+                        |    location = "gs://backups"
                         |    # Backup retention period
-                        |    retentionPeriod="P30D"
+                        |    retentionPeriod = P30D
                         |    # Backup schedule
-                        |    schedule="0 0 * * *"
+                        |    schedule = "0 0 * * *"
                         |}
                         |# Compute resources configuration
                         |compute {
                         |    # Auto-scaling configuration
                         |    autoScaling {
                         |        # Cool-down period between scaling actions
-                        |        coolDown="5m"
+                        |        coolDown = "5m"
                         |        # Maximum number of instances
-                        |        maxInstances=5
+                        |        maxInstances = 5
                         |        # Minimum number of instances
-                        |        minInstances=1
+                        |        minInstances = 1
                         |    }
                         |    # CPU allocation
                         |    cpu {
                         |        # CPU architecture
-                        |        architecture="arm64"
+                        |        architecture = arm64
                         |        # Base clock speed in GHz
-                        |        clockSpeed=2.5
+                        |        clockSpeed = 2.5
                         |        # Number of CPU cores
-                        |        cores=2
+                        |        cores = 2
                         |        # CPU usage threshold for scaling
-                        |        usageThreshold=80.0
+                        |        usageThreshold = 80.0
                         |    }
                         |    # Number of instances
-                        |    instanceCount=2
+                        |    instanceCount = 2
                         |    # Memory allocation
                         |    memory {
                         |        # Swap space in GB
-                        |        swapGb=0
+                        |        swapGb = 0
                         |        # Total RAM in GB
-                        |        totalGb=8
+                        |        totalGb = 8
                         |    }
                         |    # Instance size to use
-                        |    size=Small
+                        |    size = Small
                         |}
                         |# Basic metadata about the deployment
                         |metadata {
                         |    # Creation timestamp
-                        |    createdAt="2024-01-01T00:00:00Z"
+                        |    createdAt = "2024-01-01T00:00:00Z"
                         |    # Environment (e.g. prod, staging)
-                        |    environment=test
+                        |    environment = test
                         |    # Unique identifier for the deployment
-                        |    id="550e8400-e29b-41d4-a716-446655440000"
+                        |    id = "550e8400-e29b-41d4-a716-446655440000"
                         |    # Last modification timestamp
-                        |    lastModified="2024-01-01T00:00Z[UTC]"
+                        |    lastModified = "2024-01-01T00:00Z[UTC]"
                         |    # Human readable name of the deployment
-                        |    name="test-cluster"
+                        |    name = test-cluster
                         |    # Cloud provider to use
-                        |    provider=GCP
+                        |    provider = GCP
                         |    # Geographic region for deployment
-                        |    region="us-central1"
+                        |    region = us-central1
                         |    # Deployment version
-                        |    version="1"
+                        |    version = "1"
                         |}
                         |# Network configuration settings
                         |network {
                         |    # DNS configuration
                         |    dns {
                         |        # Backup DNS servers
-                        |        backupDns=[
+                        |        backupDns = [
                         |            "8.8.4.4"
                         |        ]
                         |        # Primary DNS server
-                        |        primaryDns="8.8.8.8"
+                        |        primaryDns = "8.8.8.8"
                         |        # DNS search domains
-                        |        searchDomains=[
+                        |        searchDomains = [
                         |            "test.com"
                         |        ]
                         |        # TTL for DNS records in seconds
-                        |        ttl="5m"
+                        |        ttl = "5m"
                         |    }
                         |    # Load balancer settings
-                        |    loadBalancers=[
+                        |    loadBalancers = [
                         |        {
                         |            # Load balancer address
-                        |            address="lb.test.com:443"
+                        |            address = "lb.test.com:443"
                         |            # Health check interval
-                        |            healthCheckInterval="30s"
+                        |            healthCheckInterval = "30s"
                         |            # Health check path
-                        |            healthCheckPath="/health"
+                        |            healthCheckPath = /health
                         |        }
                         |    ]
                         |    # Network policies ordered by priority
                         |    networkPolicies {
                         |        "1" {
                         |            # Destination IP pattern
-                        |            destIp="10\\.0\\..*"
+                        |            destIp = "10\\.0\\..*"
                         |            # Policy name
-                        |            name="allow-http"
+                        |            name = allow-http
                         |            # Allowed ports
-                        |            ports=[
+                        |            ports = [
                         |                80,
                         |                443
                         |            ]
                         |            # Source IP pattern
-                        |            sourceIp=".*"
+                        |            sourceIp = ".*"
                         |        }
                         |    }
                         |    # List of subnet configurations
-                        |    subnets=[
+                        |    subnets = [
                         |        {
                         |            # Subnet CIDR block
-                        |            cidr="10.0.1.0/24"
+                        |            cidr = "10.0.1.0/24"
                         |            # Whether subnet is public
-                        |            isPublic=true
+                        |            isPublic = true
                         |            # Availability zone
-                        |            zone="us-central1-a"
+                        |            zone = us-central1-a
                         |        }
                         |    ]
                         |    # VPC CIDR block
-                        |    vpcCidr="10.0.0.0/16"
+                        |    vpcCidr = "10.0.0.0/16"
                         |}
                         |# Security and access control settings
                         |security {
                         |    # Audit log settings
                         |    auditLog {
                         |        # Log format pattern
-                        |        formatPattern=".*"
+                        |        formatPattern = ".*"
                         |        # Log file location
-                        |        location="/var/log/audit"
+                        |        location = /var/log/audit
                         |        # Log level
-                        |        logLevel=INFO
+                        |        logLevel = INFO
                         |        # Log retention period
-                        |        retentionPeriod="P1Y"
+                        |        retentionPeriod = P1Y
                         |    }
                         |    # Authentication settings
                         |    authentication {
                         |        # Allowed authentication methods
-                        |        allowedMethods=[
+                        |        allowedMethods = [
                         |            password
                         |        ]
                         |        # Authentication endpoint
-                        |        endpoint="https://auth.test.com"
+                        |        endpoint = "https://auth.test.com"
                         |        # Authentication provider
-                        |        provider=OIDC
+                        |        provider = OIDC
                         |        # Session timeout
-                        |        sessionTimeout="1h"
+                        |        sessionTimeout = "1h"
                         |    }
                         |    # Security compliance level
-                        |    complianceLevel=high
+                        |    complianceLevel = high
                         |    # Firewall rules
                         |    firewallRules {
-                        |        "allow-ssh"="tcp/22"
+                        |        allow-ssh = tcp/22
                         |    }
                         |}
                         |# Storage configuration settings
@@ -754,77 +754,77 @@ class UsabilityTests extends munit.FunSuite:
                         |    # Storage encryption settings
                         |    encryption {
                         |        # Encryption algorithm
-                        |        algorithm=AES
+                        |        algorithm = AES
                         |        # Key rotation period
-                        |        keyRotationPeriod="P90D"
+                        |        keyRotationPeriod = P90D
                         |        # Key strength in bits
-                        |        keyStrength=256
+                        |        keyStrength = 256
                         |    }
                         |    # Storage mount point
-                        |    mountPoint="/data"
+                        |    mountPoint = /data
                         |    # Storage type (e.g. SSD, HDD)
-                        |    storageType=SSD
+                        |    storageType = SSD
                         |    # Total storage size
-                        |    totalSize="500.00"
+                        |    totalSize = "500.00"
                         |}
                         |""".stripMargin
 
     // Verify all fields are present in the rendered output
-    assert(renderedConfig.contains("id=\"550e8400-e29b-41d4-a716-446655440000\""))
-    assert(renderedConfig.contains("name=\"test-cluster\""))
-    assert(renderedConfig.contains("environment=test"))
-    assert(renderedConfig.contains("provider=GCP"))
-    assert(renderedConfig.contains("region=\"us-central1\""))
-    assert(renderedConfig.contains("vpcCidr=\"10.0.0.0/16\""))
-    assert(renderedConfig.contains("cidr=\"10.0.1.0/24\""))
-    assert(renderedConfig.contains("zone=\"us-central1-a\""))
-    assert(renderedConfig.contains("isPublic=true"))
-    assert(renderedConfig.contains("primaryDns=\"8.8.8.8\""))
-    assert(renderedConfig.contains("""backupDns=[
+    assert(renderedConfig.contains("id = \"550e8400-e29b-41d4-a716-446655440000\""))
+    assert(renderedConfig.contains("name = test-cluster"))
+    assert(renderedConfig.contains("environment = test"))
+    assert(renderedConfig.contains("provider = GCP"))
+    assert(renderedConfig.contains("region = us-central1"))
+    assert(renderedConfig.contains("vpcCidr = \"10.0.0.0/16\""))
+    assert(renderedConfig.contains("cidr = \"10.0.1.0/24\""))
+    assert(renderedConfig.contains("zone = us-central1-a"))
+    assert(renderedConfig.contains("isPublic = true"))
+    assert(renderedConfig.contains("primaryDns = \"8.8.8.8\""))
+    assert(renderedConfig.contains("""backupDns = [
       |            "8.8.4.4"
       |        ]""".stripMargin))
-    assert(renderedConfig.contains("""searchDomains=[
+    assert(renderedConfig.contains("""searchDomains = [
       |            "test.com"
       |        ]""".stripMargin))
-    assert(renderedConfig.contains("address=\"lb.test.com:443\""))
-    assert(renderedConfig.contains("healthCheckPath=\"/health\""))
-    assert(renderedConfig.contains("name=\"allow-http\""))
-    assert(renderedConfig.contains("""ports=[
+    assert(renderedConfig.contains("address = \"lb.test.com:443\""))
+    assert(renderedConfig.contains("healthCheckPath = /health"))
+    assert(renderedConfig.contains("name = allow-http"))
+    assert(renderedConfig.contains("""ports = [
       |                80,
       |                443
       |            ]""".stripMargin))
-    assert(renderedConfig.contains("size=Small"))
-    assert(renderedConfig.contains("instanceCount=2"))
-    assert(renderedConfig.contains("cores=2"))
-    assert(renderedConfig.contains("architecture=\"arm64\""))
-    assert(renderedConfig.contains("clockSpeed=2.5"))
-    assert(renderedConfig.contains("totalGb=8"))
-    assert(renderedConfig.contains("minInstances=1"))
-    assert(renderedConfig.contains("maxInstances=5"))
-    assert(renderedConfig.contains("coolDown=\"5m\""))
-    assert(renderedConfig.contains("storageType=SSD"))
-    assert(renderedConfig.contains("totalSize=\"500.00\""))
-    assert(renderedConfig.contains("mountPoint=\"/data\""))
-    assert(renderedConfig.contains("algorithm=AES"))
-    assert(renderedConfig.contains("keyRotationPeriod=\"P90D\""))
-    assert(renderedConfig.contains("complianceLevel=high"))
-    assert(renderedConfig.contains("\"allow-ssh\"=\"tcp/22\""))
-    assert(renderedConfig.contains("provider=OIDC"))
-    assert(renderedConfig.contains("endpoint=\"https://auth.test.com\""))
-    assert(renderedConfig.contains("sessionTimeout=\"1h\""))
-    assert(renderedConfig.contains("""allowedMethods=[
+    assert(renderedConfig.contains("size = Small"))
+    assert(renderedConfig.contains("instanceCount = 2"))
+    assert(renderedConfig.contains("cores = 2"))
+    assert(renderedConfig.contains("architecture = arm64"))
+    assert(renderedConfig.contains("clockSpeed = 2.5"))
+    assert(renderedConfig.contains("totalGb = 8"))
+    assert(renderedConfig.contains("minInstances = 1"))
+    assert(renderedConfig.contains("maxInstances = 5"))
+    assert(renderedConfig.contains("coolDown = \"5m\""))
+    assert(renderedConfig.contains("storageType = SSD"))
+    assert(renderedConfig.contains("totalSize = \"500.00\""))
+    assert(renderedConfig.contains("mountPoint = /data"))
+    assert(renderedConfig.contains("algorithm = AES"))
+    assert(renderedConfig.contains("keyRotationPeriod = P90D"))
+    assert(renderedConfig.contains("complianceLevel = high"))
+    assert(renderedConfig.contains("allow-ssh = tcp/22"))
+    assert(renderedConfig.contains("provider = OIDC"))
+    assert(renderedConfig.contains("endpoint = \"https://auth.test.com\""))
+    assert(renderedConfig.contains("sessionTimeout = \"1h\""))
+    assert(renderedConfig.contains("""allowedMethods = [
       |            password
       |        ]""".stripMargin))
-    assert(renderedConfig.contains("retentionPeriod=\"P1Y\""))
-    assert(renderedConfig.contains("logLevel=INFO"))
-    assert(renderedConfig.contains("location=\"/var/log/audit\""))
-    assert(renderedConfig.contains("schedule=\"0 0 * * *\""))
-    assert(renderedConfig.contains("retentionPeriod=\"P30D\""))
-    assert(renderedConfig.contains("location=\"gs://backups\""))
-    assert(renderedConfig.contains("compression=gzip"))
-    assert(renderedConfig.contains("compressionLevel=9"))
-    assert(renderedConfig.contains("fileFormat=tar"))
-    assert(renderedConfig.contains("locale=\"en-US\""))
+    assert(renderedConfig.contains("retentionPeriod = P1Y"))
+    assert(renderedConfig.contains("logLevel = INFO"))
+    assert(renderedConfig.contains("location = /var/log/audit"))
+    assert(renderedConfig.contains("schedule = \"0 0 * * *\""))
+    assert(renderedConfig.contains("retentionPeriod = P30D"))
+    assert(renderedConfig.contains("location = \"gs://backups\""))
+    assert(renderedConfig.contains("compression = gzip"))
+    assert(renderedConfig.contains("compressionLevel = 9"))
+    assert(renderedConfig.contains("fileFormat = tar"))
+    assert(renderedConfig.contains("locale = en-US"))
 
     // Verify optional fields are not present
     assert(!renderedConfig.contains("costCenter"))
