@@ -102,9 +102,9 @@ val confStr = write(dbConf)
 
 /* prints:
  * # Maximum number of connections in the pool
- * maxConnections=20
+ * maxConnections = 20
  * # Database connection URL
- * url="jdbc://localhost:5432/pg"
+ * url = "jdbc://localhost:5432/pg"
  */
 println(confStr)
 ```
@@ -191,7 +191,7 @@ Jig supports a wide range of standard library types out of the box:
 - **Default Parameters**: Support for case class default parameters
 - **Path Tracking**: Configuration errors include the full path to the problematic value
 - **Clean API**: Utility methods in the package object hide the underlying config library types
-- **Flexible Rendering**: Customizable rendering options for written configuration
+- **Flexible Rendering**: Customizable rendering options for written configuration, and formatting ones (`ConfigFormatOptions`: indent, `=` or `:`, `a.b = 1` for single-field objects)
 
 ## Example Usage
 

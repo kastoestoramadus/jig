@@ -1,14 +1,19 @@
 package machinespir.it.jig
 
 import org.ekrich.config.*
+import org.ekrich.config.parser.ConfigDocumentFactory
 import scala.util.{Try, Success, Failure}
 import java.nio.file.{Path, Files}
 import scala.jdk.CollectionConverters.*
 
-export org.ekrich.config.{Config, ConfigFactory, ConfigRenderOptions}
+export org.ekrich.config.{Config, ConfigFactory, ConfigFormatOptions, ConfigRenderOptions}
 
 val JigRenderOptions =
   ConfigRenderOptions.defaults.setComments(true).setJson(false).setOriginComments(false).setFormatted(true)
+
+/** Two-space indent, and an object with a single field written as a path: `pool.size = 10`. */
+val JigFormatOptions =
+  ConfigFormatOptions.defaults.setDoubleIndent(false).setSimplifyNestedObjects(true)
 
 case class ConfigError(msg: String, errors: List[ConfigEntryError] = List.empty, cause: Throwable = null)
     extends Exception(msg, cause):
@@ -58,22 +63,32 @@ object write:
         a: A,
         path: Path,
         includeComments: Boolean = true,
-        renderOptions: ConfigRenderOptions = JigRenderOptions
+        renderOptions: ConfigRenderOptions = JigRenderOptions,
+        formatOptions: ConfigFormatOptions = JigFormatOptions
     )(using
         writer: ConfigWriter[A]
     ): Either[ConfigError, Unit] =
       Try {
-        val configValue = writer.write(a, includeComments)
-        val rendered = configValue.render(renderOptions)
-        Files.writeString(path, rendered)
+        Files.writeString(path, write(a, includeComments, renderOptions, formatOptions))
 
         ()
       }.toEither.left.map { e =>
         ConfigError(s"Failed to write config to path ${path}: ${e.getMessage}", cause = e)
       }
 
-  def apply[A](a: A, includeComments: Boolean = true, renderOptions: ConfigRenderOptions = JigRenderOptions)(using
+  /** `formatOptions` apply only when `renderOptions` ask for formatted HOCON, not JSON. */
+  def apply[A](
+      a: A,
+      includeComments: Boolean = true,
+      renderOptions: ConfigRenderOptions = JigRenderOptions,
+      formatOptions: ConfigFormatOptions = JigFormatOptions
+  )(using
       writer: ConfigWriter[A]
   ): String =
-    val configValue = writer.write(a, includeComments)
-    configValue.render(renderOptions)
+    val value = writer.write(a, includeComments)
+    val rendered = value.render(renderOptions)
+    // a lone scalar is not a HOCON document, so there is nothing to parse and format
+    val isDocument = value.valueType == ConfigValueType.OBJECT || value.valueType == ConfigValueType.LIST
+    if isDocument && renderOptions.getFormatted && !renderOptions.getJson then
+      ConfigDocumentFactory.parseString(rendered).format(formatOptions).render
+    else rendered
